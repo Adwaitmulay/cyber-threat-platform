@@ -9,7 +9,7 @@ app = FastAPI(title="AI Cybersecurity Threat Detection Platform")
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 def sample(n=400):
-    r, now = random.Random(), datetime.now().replace(microsecond=0)
+    r, now = random.Random(), (datetime.utcnow() + timedelta(hours=5, minutes=30)).replace(microsecond=0)
     rows = []
     def add(src, port=443, size=None, user="", event="connection", country="IN", proc="", dst="10.0.0.5", mins=None):
         t = now - timedelta(minutes=r.randint(0, 600) if mins is None else mins)
@@ -24,7 +24,7 @@ def sample(n=400):
     for _ in range(15): add("10.0.1.17", 445, event="file_encrypt", proc="locky.exe", mins=5)
     for i in range(12): add("10.0.1.22", 8443, 512, proc="updater.exe", dst="91.219.236.18", mins=i*5)
     add("10.0.1.9", 443, 95_000_000, user="ravi", proc="rclone.exe", dst="103.75.190.11", mins=3)
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows); df.loc[(df.event == "login_success") & (df.user != "admin") & (df.timestamp.str[11:13] < "05"), "event"] = "connection"; return df
 
 def respond(df):
     result = analyze(df)
