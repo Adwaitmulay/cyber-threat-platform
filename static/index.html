@@ -16,9 +16,9 @@ h2{font-size:1rem}
   <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
     <h1 class="h4 me-auto mb-0">AI Cybersecurity Threat Detection Platform</h1>
     <input type="file" id="file" accept=".csv" class="form-control w-auto">
-    <button class="btn btn-primary" id="demo">Load live demo</button>
+    <button class="btn btn-primary" id="demo" hidden>Load live demo</button>
     <a class="btn btn-outline-light" href="/api/sample.csv">Download sample CSV</a>
-    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="auto"><label class="form-check-label" for="auto">Refresh every 10s</label></div>
+    <div class="form-check form-switch" hidden><input class="form-check-input" type="checkbox" id="auto"><label class="form-check-label" for="auto">Refresh every 10s</label></div>
   </div>
   <div id="msg" class="alert d-none"></div>
   <div class="row g-3">
@@ -57,7 +57,7 @@ async function load(url,opt){
 $("demo").onclick=()=>load("/api/demo");
 $("file").onchange=e=>{if(!e.target.files[0])return;$("auto").checked=false;clearInterval(timer);const f=new FormData();f.append("file",e.target.files[0]);load("/api/upload",{method:"POST",body:f});};
 $("auto").onchange=e=>{clearInterval(timer);if(e.target.checked)timer=setInterval(()=>load("/api/demo"),10000);};
-load("/api/demo");
+
 </script>
 </body>
 </html>
